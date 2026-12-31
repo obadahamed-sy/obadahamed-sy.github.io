@@ -1,254 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>XENOS | Penetration Tester & Security Researcher</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obada Hamed (XENOS), aspiring penetration tester</title>
+<meta name="description" content="Write-ups, tools and security work by Obada Hamed, an aspiring penetration tester from Syria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-brand">XENOS</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#writeups">Write-ups & CTF</a></li>
-                <li><a href="#roadmap">Roadmap</a></li>
-                <li><a href="#certifications">Certifications</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<header class="wrap top">
+  <a class="mark" href="#">XENOS</a>
+  <nav><a href="#work">Work</a> <a href="#about">About</a> <a href="#contact">Contact</a></nav>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Obada Hamed breaks things carefully, then writes down how.</h1>
+    <div class="lede">
+      <p>Aspiring penetration tester from Syria, working under the name XENOS, “the stranger”. Focused on web exploitation and Linux privilege escalation.</p>
+      <a class="button" href="#work">Read the case files</a>
+    </div>
+    <dl class="record">
+      <div><dt>TryHackMe rank</dt><dd>Top 1%</dd></div>
+      <div><dt>Rooms completed</dt><dd>180+</dd></div>
+      <div><dt>Learning paths</dt><dd>5</dd></div>
+      <div><dt>Longest streak</dt><dd>110 days</dd></div>
+    </dl>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="profile-image">
-                    <img id="avatarImg" src="" alt="Profile" class="avatar">
-                </div>
-                <div class="hero-text">
-                    <h1 class="hero-title">XENOS</h1>
-                    <p class="hero-subtitle">obadahamed</p>
-                    <p class="hero-tagline">Penetration Tester | Security Researcher</p>
-                    <p class="hero-bio">Penetration Tester in training | Web Exploitation · Linux PrivEsc · CTF Player<br>
-                    Following a structured 52-week roadmap (2026–2027) | TryHackMe Top 2% Globally</p>
-                    <div class="hero-stats">
-                        <div class="stat">
-                            <span class="stat-value" id="repoCount">0</span>
-                            <span class="stat-label">Repositories</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value" id="followerCount">0</span>
-                            <span class="stat-label">Followers</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-value">Top 2%</span>
-                            <span class="stat-label">TryHackMe</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="work" class="split">
+    <h2>Case files</h2>
+    <div class="files">
+      <details open>
+        <summary><h3>From file upload to remote code execution</h3><span>Web, TryHackMe</span></summary>
+        <ol class="chain">
+          <li>Overwrite an existing file through the upload form.</li>
+          <li>Upload a PHP shell directly.</li>
+          <li>Get past a JavaScript filter that only runs in the browser.</li>
+          <li>Get past a server blacklist with <code>.phar</code>, then fake the magic bytes.</li>
+          <li>Open a reverse shell on a Node.js target.</li>
+        </ol>
+        <p class="note">Defence: validate on the server with an allow list, and store uploads where they can’t execute.</p>
+        <a href="https://github.com/obadahamed/TRY-HACK-ME/tree/HEAD/Jr%20Penetration%20Tester%20Path">Open the write-up</a>
+      </details>
+      <details>
+        <summary><h3>Linux privilege escalation arena</h3><span>Linux, TryHackMe</span></summary>
+        <p>Routes from a normal user to root, including the Dirty COW kernel exploit and hunting for credentials in sensitive files. Each comes with theory and detection.</p>
+        <a href="https://github.com/obadahamed/TRY-HACK-ME/tree/HEAD/Privilege%20Escalation">Open the write-up</a>
+      </details>
+      <details>
+        <summary><h3>Web Security Academy lab notes</h3><span>Web, PortSwigger</span></summary>
+        <p>SQL injection, XSS, SSRF, SSTI, path traversal, command injection and file upload, with how to detect and prevent them.</p>
+        <a href="https://github.com/obadahamed/PortSwigger-Labs">Browse the labs</a>
+      </details>
+      <details>
+        <summary><h3>A TCP port scanner in Python</h3><span>Tooling</span></summary>
+        <p>A multithreaded scanner with banner grabbing, built on the standard library.</p>
+        <a href="https://github.com/obadahamed/Tools-and-Scripts">View the code</a>
+      </details>
+      <details>
+        <summary><h3>Security plan for Bank Noor</h3><span>Governance</span></summary>
+        <p>An institutional security plan built around ISO 27001, with policies for access control, passwords, MFA, backup and incident response.</p>
+        <a href="https://github.com/obadahamed/institution-security-plan">Read the plan</a>
+      </details>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-        <div class="container">
-            <h2>Who I Am</h2>
-            <div class="about-content">
-                <p id="aiSummary" class="ai-summary loading">Loading professional summary...</p>
-                <div class="ai-controls">
-                    <button id="regenerateBtn" class="btn btn-secondary">Regenerate</button>
-                    <span id="apiKeyStatus" class="api-status"></span>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section id="about" class="about">
+    <p class="pull">Enumerate everything, understand the flaw, exploit it, document it.</p>
+    <div>
+      <h2>About</h2>
+      <p>I’ve been drawn to security since I was 12, and I teach myself. My university studies in information engineering were interrupted, so the work here is how I show what I can do.</p>
+      <p>Next on the path: penetration testing first, red teaming later.</p>
+    </div>
+  </section>
 
-    <!-- Skills Section -->
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2>Technical Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Web Exploitation</h3>
-                    <ul class="skill-list">
-                        <li><span class="skill-badge">XSS</span> Reflected, Stored & DOM</li>
-                        <li><span class="skill-badge">SQLi</span> Error-based & Blind</li>
-                        <li><span class="skill-badge">IDOR</span> Insecure Direct Object References</li>
-                        <li><span class="skill-badge">File Upload</span> Bypass & Execution</li>
-                        <li><span class="skill-badge">XXE</span> XML External Entity Injection</li>
-                        <li><span class="skill-badge">LFI/RFI</span> Local & Remote File Inclusion</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Privilege Escalation (Linux)</h3>
-                    <ul class="skill-list">
-                        <li><span class="skill-badge">PATH Hijacking</span> Environment manipulation</li>
-                        <li><span class="skill-badge">SUID Abuse</span> Privilege escalation</li>
-                        <li><span class="skill-badge">Cron Jobs</span> Automated exploitation</li>
-                        <li><span class="skill-badge">Capabilities</span> Linux kernel capabilities</li>
-                        <li><span class="skill-badge">LXD Escalation</span> Container escape</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Network & Pivoting</h3>
-                    <ul class="skill-list">
-                        <li><span class="skill-badge">Chisel</span> SOCKS5 tunneling</li>
-                        <li><span class="skill-badge">Pass-the-Hash</span> Lateral movement</li>
-                        <li><span class="skill-badge">Mimikatz</span> Credential extraction</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Tools & Frameworks</h3>
-                    <ul class="skill-list">
-                        <li><span class="skill-badge">Burp Suite</span> Web security testing</li>
-                        <li><span class="skill-badge">Nmap</span> Network reconnaissance</li>
-                        <li><span class="skill-badge">Gobuster</span> Directory enumeration</li>
-                        <li><span class="skill-badge">Hydra</span> Credential brute-forcing</li>
-                        <li><span class="skill-badge">Metasploit</span> Exploitation framework</li>
-                        <li><span class="skill-badge">LinPEAS</span> Privilege escalation</li>
-                        <li><span class="skill-badge">John the Ripper</span> Password cracking</li>
-                        <li><span class="skill-badge">Netcat</span> Network utility</li>
-                    </ul>
-                </div>
-                <div class="skill-category">
-                    <h3>Programming Languages</h3>
-                    <ul class="skill-list">
-                        <li><span class="skill-badge">Python</span> Scripting & automation</li>
-                        <li><span class="skill-badge">Bash</span> Shell scripting</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Write-ups & CTF Section -->
-    <section class="writeups" id="writeups">
-        <div class="container">
-            <h2>Write-ups & CTF Challenges</h2>
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="tryhackme">TryHackMe</button>
-                <button class="filter-btn" data-filter="portswigger">PortSwigger</button>
-                <button class="filter-btn" data-filter="hackthebox">HackTheBox</button>
-            </div>
-            <div id="writeupsList" class="writeups-grid">
-                <div class="loading-spinner">
-                    <div class="spinner"></div>
-                    <p>Fetching write-ups from GitHub...</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Roadmap Section -->
-    <section class="roadmap" id="roadmap">
-        <div class="container">
-            <h2>52-Week Cybersecurity Roadmap (2026–2027)</h2>
-            <div class="roadmap-container">
-                <div class="roadmap-item active">
-                    <div class="roadmap-marker"></div>
-                    <div class="roadmap-content">
-                        <h3>Phase 1: Web Exploitation & Linux PrivEsc</h3>
-                        <p class="roadmap-status">IN PROGRESS - Week 3</p>
-                        <ul class="roadmap-details">
-                            <li>✅ XSS (Reflected, Stored, DOM)</li>
-                            <li>✅ SQLi (Error-based, Blind)</li>
-                            <li>✅ IDOR & File Upload Bypass</li>
-                            <li>🔄 XXE & LFI/RFI</li>
-                            <li>🔄 Linux PrivEsc (PATH, SUID, Cron)</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="roadmap-item">
-                    <div class="roadmap-marker"></div>
-                    <div class="roadmap-content">
-                        <h3>Phase 2: Active Directory & Windows PrivEsc</h3>
-                        <p class="roadmap-status">NOT STARTED</p>
-                        <ul class="roadmap-details">
-                            <li>⬜ AD Enumeration & Exploitation</li>
-                            <li>⬜ Windows PrivEsc (Token Impersonation, UAC Bypass)</li>
-                            <li>⬜ Lateral Movement (Pass-the-Hash, Kerberoasting)</li>
-                            <li>⬜ Python Tools Development</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="roadmap-item">
-                    <div class="roadmap-marker"></div>
-                    <div class="roadmap-content">
-                        <h3>Phase 3: Advanced Red Team & Job Prep</h3>
-                        <p class="roadmap-status">NOT STARTED</p>
-                        <ul class="roadmap-details">
-                            <li>⬜ Advanced Exploitation Techniques</li>
-                            <li>⬜ Red Team Exercises</li>
-                            <li>⬜ Penetration Testing Report Writing</li>
-                            <li>⬜ Interview Preparation & Portfolio Polish</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Certifications Section -->
-    <section class="certifications" id="certifications">
-        <div class="container">
-            <h2>Certifications & Achievements</h2>
-            <div class="certs-grid">
-                <div class="cert-card">
-                    <div class="cert-icon">🎓</div>
-                    <h3>Google Cybersecurity Certificate</h3>
-                    <p>9 comprehensive courses covering foundational cybersecurity concepts and practices</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🐍</div>
-                    <h3>DataCamp: Regex in Python</h3>
-                    <p>Advanced regular expressions for pattern matching and text processing</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🔌</div>
-                    <h3>DataCamp: Introduction to APIs in Python</h3>
-                    <p>Fundamentals of API interaction and data retrieval using Python</p>
-                </div>
-                <div class="cert-card">
-                    <div class="cert-icon">🏆</div>
-                    <h3>TryHackMe: Top 2% Globally</h3>
-                    <p>Ranked in top 2% of platform users | 151+ rooms completed</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact" id="contact">
-        <div class="container">
-            <h2>Get In Touch</h2>
-            <div class="contact-grid">
-                <a href="https://github.com/obadahamed" class="contact-card" target="_blank" rel="noopener noreferrer">
-                    <div class="contact-icon">GitHub</div>
-                    <p>github.com/obadahamed</p>
-                </a>
-                <div class="contact-card placeholder">
-                    <div class="contact-icon">Email</div>
-                    <p>Coming soon...</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 XENOS. Built with vanilla HTML, CSS & JavaScript. Hosted on GitHub Pages.</p>
-        </div>
-    </footer>
-
-    <script src="main.js"></script>
+  <section id="contact" class="split">
+    <h2>Contact</h2>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/obadahamed">LinkedIn</a></li>
+      <li><a href="https://github.com/obadahamed">GitHub</a></li>
+      <li><a href="https://tryhackme.com/p/NEPHOS">TryHackMe, as NEPHOS</a></li>
+    </ul>
+  </section>
+</main>
 </body>
 </html>
